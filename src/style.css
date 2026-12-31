@@ -175,7 +175,6 @@ td:last-child, th:last-child { text-align: right; }
 .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 8px; padding: 4px; gap: 4px; }
 .seg button { font: inherit; font-weight: 650; font-size: 0.9rem; color: var(--ink); background: none; border: 0; border-radius: 5px; padding: 9px 16px; cursor: pointer; }
 .seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
-.seg small { margin-left: 6px; font-size: 0.75rem; background: var(--lime); color: var(--ink); padding: 1px 6px; border-radius: 3px; }
 .plans { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; }
 .plan { padding: 30px 24px 34px; border-left: 1px solid var(--rule); }
 .plan:first-child { border: 0; }
@@ -212,7 +211,6 @@ td:last-child, th:last-child { text-align: right; }
 .rate { background: var(--sheet); color: var(--ink); border-radius: 12px; border: 3px solid transparent; padding: 22px 18px; transition: border-color 0.2s, translate 0.2s; }
 .rate.on { border-color: var(--accent); translate: 0 -6px; }
 .rate h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.rate em { font-style: normal; font-size: 0.72rem; background: var(--lime); border-radius: 4px; padding: 1px 6px; }
 .rate .price strong { font-size: 2.7rem; }
 .rate .billed { margin-bottom: 0; }
 .rates > .billed { color: var(--mint); margin: 0; }
