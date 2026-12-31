@@ -55,12 +55,27 @@ bills.forEach((btn) =>
 addon.addEventListener('change', renderPrices)
 renderPrices()
 
+// The dark pill slides between Monthly and Yearly.
+const seg = $('.seg')
+const slide = () => {
+  const on = $('[aria-pressed="true"]', seg)
+  seg.style.setProperty('--x', `${on.offsetLeft}px`)
+  seg.style.setProperty('--w', `${on.offsetWidth}px`)
+  seg.classList.add('slide')
+}
+bills.forEach((btn) => btn.addEventListener('click', slide))
+addEventListener('resize', slide)
+document.fonts.ready.then(slide)
+
 // Feature explorer tabs.
 const tabs = $$('[data-tab]')
 tabs.forEach((btn) =>
   btn.addEventListener('click', () => {
     press(tabs, btn)
-    $$('[data-group]').forEach((g) => (g.hidden = g.dataset.group !== btn.dataset.tab))
+    const swap = () => $$('[data-group]').forEach((g) => (g.hidden = g.dataset.group !== btn.dataset.tab))
+    // Cross-fade between feature groups where the browser supports it.
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap)
+    else swap()
   }),
 )
 
@@ -73,7 +88,8 @@ if (days > 0) {
 }
 
 // Fade sections in as they are scrolled to.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+if ('IntersectionObserver' in window && !calm) {
   const seen = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -83,10 +99,39 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }),
     { rootMargin: '0px 0px -8% 0px' },
   )
-  $$('.head, .row, .explore, .steps li, .dates, .plans, .addon, .split > h2, .faq, .cta .wrap').forEach((el) => {
+  $$('.head, .row, .explore, .steps li, .dates, .plan, .addon, .split > h2, .faq, .cta .wrap').forEach((el) => {
     el.classList.add('reveal')
     seen.observe(el)
   })
 }
 
 $('[data-year]').textContent = new Date().getFullYear()
+
+// Scroll progress bar and the current section in the menu.
+const links = $$('.menu > a[href^="#"]:not(.btn)')
+const track = () => {
+  const max = document.documentElement.scrollHeight - innerHeight
+  nav.style.setProperty('--progress', max > 0 ? Math.min(scrollY / max, 1) : 0)
+  let current
+  links.forEach((a) => {
+    if ($(a.hash).getBoundingClientRect().top < innerHeight * 0.4) current = a
+  })
+  links.forEach((a) => a.classList.toggle('current', a === current))
+}
+addEventListener('scroll', track, { passive: true })
+addEventListener('resize', track)
+track()
+
+// The hero invoice leans towards the mouse.
+const desk = $('.desk')
+if (!calm && matchMedia('(hover: hover)').matches) {
+  desk.addEventListener('pointermove', (e) => {
+    const r = desk.getBoundingClientRect()
+    desk.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`)
+    desk.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 6}deg`)
+  })
+  desk.addEventListener('pointerleave', () => {
+    desk.style.removeProperty('--rx')
+    desk.style.removeProperty('--ry')
+  })
+}
