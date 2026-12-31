@@ -59,9 +59,10 @@ renderPrices()
 const seg = $('.seg')
 const slide = () => {
   const on = $('[aria-pressed="true"]', seg)
+  // Must come first: it makes the switch the box that offsetLeft is measured from.
+  seg.classList.add('slide')
   seg.style.setProperty('--x', `${on.offsetLeft}px`)
   seg.style.setProperty('--w', `${on.offsetWidth}px`)
-  seg.classList.add('slide')
 }
 bills.forEach((btn) => btn.addEventListener('click', slide))
 addEventListener('resize', slide)
