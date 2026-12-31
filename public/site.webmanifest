@@ -1,0 +1,9 @@
+{
+  "name": "Accounting Pro",
+  "short_name": "Accounting Pro",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f1e9",
+  "theme_color": "#f4f1e9",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
