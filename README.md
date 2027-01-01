@@ -1,4 +1,4 @@
-# Accounting Pro: landing page
+# Hisab: landing page
 
 Static marketing site built with Vite (plain HTML, CSS and JavaScript).
 
