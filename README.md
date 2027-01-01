@@ -1,4 +1,4 @@
-# Hisab: landing page
+# Hisaab: landing page
 
 Static marketing site built with Vite (plain HTML, CSS and JavaScript).
 
