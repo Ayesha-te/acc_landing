@@ -55,6 +55,24 @@ bills.forEach((btn) =>
 addon.addEventListener('change', renderPrices)
 renderPrices()
 
+// Prices are the ones set in the app's admin panel. If they cannot be loaded, the page keeps the ones written in it.
+const loadPrices = async () => {
+  const res = await fetch('/api/plans')
+  if (!res.ok) return
+  const plans = Object.fromEntries((await res.json()).map((p) => [p.code, { monthly: Number(p.monthly_price), yearly: Number(p.annual_price) }]))
+  $$('[data-billed]').forEach((el) => {
+    const plan = plans[el.dataset.code]
+    if (plan) Object.assign(el.dataset, plan)
+  })
+  if (plans.einvoicing) {
+    Object.assign(EINVOICE, plans.einvoicing)
+    $$('[data-einvoice]').forEach((el) => (el.textContent = EINVOICE[el.dataset.einvoice].toLocaleString('en-US')))
+  }
+  $('[data-from]').textContent = Math.min(...$$('[data-billed]').map((el) => Math.floor(el.dataset.yearly / 12)))
+  renderPrices()
+}
+loadPrices().catch(() => {})
+
 // The dark pill slides between Monthly and Yearly.
 const seg = $('.seg')
 const slide = () => {

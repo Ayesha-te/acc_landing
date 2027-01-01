@@ -46,4 +46,6 @@ function seo(env) {
 
 export default defineConfig(({ mode }) => ({
   plugins: [seo(loadEnv(mode, process.cwd(), ''))],
+  // Same address as the Vercel rewrite in vercel.json, for local development.
+  server: { proxy: { '/api/plans': { target: 'https://api-acc.stride-events.net', changeOrigin: true, rewrite: () => '/api/v1/public/plans/' } } },
 }))
